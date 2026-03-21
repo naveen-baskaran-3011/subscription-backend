@@ -1,14 +1,12 @@
 import { Router } from 'express';
+import { getUser, getUsers } from '../controllers/user.controller.js';
+import authorize from '../middlewares/auth.middleware.js';
 
 const userRouter = Router();
 
-userRouter.get('/', (req, res) => {
-    res.status(200).json({ message: 'GET All users' });
-});
+userRouter.get('/', authorize, getUsers);
 
-userRouter.get('/:id', (req, res) => {
-    res.status(200).json({ message: 'GET user by id' + req.params.id });
-});
+userRouter.get('/:id', authorize, getUser);
 
 userRouter.post('/', (req, res) => {
     res.status(200).json({ message: 'Create new user' });

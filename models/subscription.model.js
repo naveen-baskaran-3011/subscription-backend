@@ -49,7 +49,6 @@ const subscriptionSchema = new mongoose.Schema({
     },
     renewalDate: {
         type: Date,
-        required: true,
         validate: {
             validator: function(value) {
                 value > this.startDate;
@@ -65,7 +64,7 @@ const subscriptionSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-subscriptionSchema.pre('save', async function(next) {
+subscriptionSchema.pre('save', function() {
     if(!this.renewalDate) {
         const renewalPeriods = {
             daily: 1,
@@ -81,8 +80,6 @@ subscriptionSchema.pre('save', async function(next) {
     if(this.renewalDate < new Date()) {
         this.status = 'expired';
     }
-
-    next();
 })
 
 const Subscription = mongoose.model('Subscription', subscriptionSchema);
